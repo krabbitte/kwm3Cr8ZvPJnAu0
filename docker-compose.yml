@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./backend/demo
+      dockerfile: Dockerfile
+    container_name: weatherreport-backend
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+    networks:
+      - weatherreport-network
+
+networks:
+  weatherreport-network:
+    driver: bridge
