@@ -1,5 +1,7 @@
 # kwm3Cr8ZvPJnAu0
-![Weather Report](docs/images/weather-report.jpg)
+<p align="center">
+  <img src="docs/images/weather-report.jpg" alt="Weather Report" width="50%">
+</p>
 
 ## Run
 
