@@ -11,6 +11,26 @@ services:
     networks:
       - weatherreport-network
 
+  postgres:
+    image: postgres:16-alpine
+    container_name: weatherreport-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME:-weatherdb}
+      - POSTGRES_USER=${DB_USERNAME:-weatheruser}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-weatherpass}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/schema:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "weatheruser", "-d", "weatherdb"]
+    networks:
+      - weatherreport-network
+
+volumes:
+  postgres-data:
+
 networks:
   weatherreport-network:
     driver: bridge
