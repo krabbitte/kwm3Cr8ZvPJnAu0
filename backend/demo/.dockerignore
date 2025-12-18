@@ -1,0 +1,25 @@
+# Maven stuff
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE stuff
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+
+# OS stufff
+.DS_Store
+Thumbs.db
+
+# Git stuff
+.git/
+.gitignore
+.gitattributes
+
+# Misc
+README.md
+*.md
