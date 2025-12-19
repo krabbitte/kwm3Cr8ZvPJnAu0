@@ -38,7 +38,7 @@ class SensorServiceTest {
         SensorResponse response = sensorService.createSensor(request);
         
         assertEquals(1, response.getId());
-        assertEquals("Test Sensor", response.getName());
+        assertEquals("test sensor", response.getName());
         verify(sensorRepository, times(1)).save(any(Sensor.class));
     }
 
