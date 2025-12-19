@@ -2,14 +2,10 @@ name: Backend-DB Integration Tests
 
 on:
   push:
-    branches:
-      - main
     paths:
       - 'backend/**'
       - 'database/**'
   pull_request:
-    branches:
-      - main
     paths:
       - 'backend/**'
       - 'database/**'
