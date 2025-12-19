@@ -1,10 +1,11 @@
 package app.weatherreport.demo.service;
 
 
-import app.weatherreport.demo.repository.jpa.JpaSensorRepository;
 import app.weatherreport.demo.dto.SensorCreateRequest;
 import app.weatherreport.demo.dto.SensorResponse;
 import app.weatherreport.demo.model.Sensor;
+import app.weatherreport.demo.repository.JpaSensorRepository;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
