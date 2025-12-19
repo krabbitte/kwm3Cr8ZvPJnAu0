@@ -5,10 +5,6 @@ on:
     paths:
       - 'backend/**'
       - 'database/**'
-  pull_request:
-    paths:
-      - 'backend/**'
-      - 'database/**'
   workflow_dispatch:
 
 jobs:
