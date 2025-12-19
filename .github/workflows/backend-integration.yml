@@ -1,0 +1,43 @@
+name: Backend-DB Integration Tests
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'database/**'
+  workflow_dispatch:
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: weatherdb
+          POSTGRES_USER: weatheruser
+          POSTGRES_PASSWORD: weatherpass
+        options: --health-cmd pg_isready
+        ports:
+          - 5432:5432
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+    
+    - name: Run integration tests
+      run: |
+        cd backend/demo
+        chmod +x ./mvnw
+        ./mvnw verify
+      env:
+        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/weatherdb
+        SPRING_DATASOURCE_USERNAME: weatheruser
+        SPRING_DATASOURCE_PASSWORD: weatherpass
