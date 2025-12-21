@@ -122,8 +122,8 @@ class AggregationServiceIT {
         assertNotNull(response);
         SensorMetricResult result = response.getResults().get(0);
         
-        assertEquals(new BigDecimal("10.00"), result.getMetrics().get("TEMPERATURE_MIN"));
-        assertEquals(new BigDecimal("30.00"), result.getMetrics().get("TEMPERATURE_MAX"));
-        assertEquals(new BigDecimal("60.00"), result.getMetrics().get("HUMIDITY_AVG"));
+        assertEquals(0, new BigDecimal("10.00").compareTo(result.getMetrics().get("TEMPERATURE_MIN")));
+        assertEquals(0, new BigDecimal("30.00").compareTo(result.getMetrics().get("TEMPERATURE_MAX")));
+        assertEquals(0, new BigDecimal("60.00").compareTo(result.getMetrics().get("HUMIDITY_AVG")));
     }
 }
