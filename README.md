@@ -22,7 +22,9 @@ Access the application:
 - Frontend: http://localhost:3000 (or your custom `WEATHER_FRONTEND_PORT`)
 - Backend API: http://localhost:8080 (or custom `WEATHER_BACKEND_PORT`)
 
-
+<p align="center">
+  <img src="docs/images/weather-report-dashboard.png" alt="Dashboard Screenshot" width="80%">
+</p>
 
 ## API Examples
 
