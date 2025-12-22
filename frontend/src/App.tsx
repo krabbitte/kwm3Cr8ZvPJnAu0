@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import SensorList from './SensorList';
 import SensorReadings from './SensorReadings';
+import AggregationQuery from './AggregationQuery';
 import { Sensor, SensorReading } from './types';
 
 function App() {
@@ -65,6 +66,8 @@ function App() {
         readings={readings}
         loading={loadingReadings}
       />
+
+      <AggregationQuery sensors={sensors} />
     </div>
   );
 }
