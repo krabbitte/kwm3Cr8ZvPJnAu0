@@ -34,8 +34,8 @@ public class SensorReadingController {
     @GetMapping
     public ResponseEntity<List<SensorReadingResponse>> getSensorReadings(
         @RequestParam Integer sensorId,
-        @RequestParam LocalDateTime startTime,
-        @RequestParam LocalDateTime endTime) {
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime) {
 
         List<SensorReadingResponse> readings = sensorReadingService
         .getReadingsBySensorAndDateRange(sensorId, startTime, endTime);
