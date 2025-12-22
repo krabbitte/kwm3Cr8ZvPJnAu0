@@ -1,4 +1,16 @@
 services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: weatherreport-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - weatherreport-network
+
   backend:
     build:
       context: ./backend/demo
