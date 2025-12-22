@@ -4,6 +4,7 @@ import SensorList from './SensorList';
 import SensorReadings from './SensorReadings';
 import AggregationQuery from './AggregationQuery';
 import { Sensor, SensorReading } from './types';
+import BACKEND_URL from './config';
 
 function App() {
   const [sensors, setSensors] = useState<Sensor[]>([]);
@@ -14,7 +15,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('http://localhost:8080/sensors')
+    fetch(`${BACKEND_URL}/sensors`)
       .then(response => response.json())
       .then((data: unknown) => {
         setSensors(Array.isArray(data) ? data : []);
@@ -31,7 +32,7 @@ function App() {
     const endTime = new Date().toISOString();
     const startTime = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
     
-    fetch(`http://localhost:8080/sensor-readings?sensorId=${sensorId}&startTime=${startTime}&endTime=${endTime}`)
+    fetch(`${BACKEND_URL}/sensor-readings?sensorId=${sensorId}&startTime=${startTime}&endTime=${endTime}`)
       .then(response => response.json())
       .then((data: unknown) => {
         setReadings(Array.isArray(data) ? data : []);

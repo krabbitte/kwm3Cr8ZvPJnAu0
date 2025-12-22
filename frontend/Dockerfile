@@ -1,5 +1,8 @@
 FROM node:18-alpine AS build
 
+ARG REACT_APP_BACKEND_URL=http://localhost:8080
+ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
+
 WORKDIR /app
 
 COPY package*.json ./

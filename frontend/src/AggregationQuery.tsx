@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Sensor } from './types';
+import BACKEND_URL from './config';
 
 interface AggregationQueryProps {
   sensors: Sensor[];
@@ -78,7 +79,7 @@ function AggregationQuery({ sensors }: AggregationQueryProps) {
     }
 
     try {
-      const response = await fetch('http://localhost:8080/sensor-data/query', {
+      const response = await fetch(`${BACKEND_URL}/sensor-data/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(requestBody)
