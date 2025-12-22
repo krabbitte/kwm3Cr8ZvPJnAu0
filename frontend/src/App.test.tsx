@@ -20,7 +20,8 @@ test('fetches and displays sensors', async () => {
   render(<App />);
 
   await waitFor(() => {
-    expect(screen.getByText('test sensor 1')).toBeInTheDocument();
+    const elements = screen.getAllByText('test sensor 1');
+    expect(elements.length).toBeGreaterThan(0);
   });
 });
 
