@@ -12,12 +12,13 @@ function SensorList({ sensors, selectedSensor, onSensorClick }: SensorListProps)
   }
 
   return (
-    <div>
+    <div data-testid="sensor-list">
       <h2>Sensors</h2>
       <ul>
         {sensors.map(sensor => (
           <li 
             key={sensor.id}
+            data-testid={`sensor-item-${sensor.id}`}
             onClick={() => onSensorClick(sensor)}
             style={{
               cursor: 'pointer', 
